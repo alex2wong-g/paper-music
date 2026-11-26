@@ -1,6 +1,8 @@
 // Titles, credits and meter checked against the supplied MusicXML files.
 // Descriptions are listening/practice prompts, not graded difficulty ratings.
+export const DEFAULT_SCORE_ID='windy-hill';
 export const SCORE_CATALOG=[
+ {id:'windy-hill',title:['风之谷','Windy Hill'],composer:['羽肿 (Yu Zhong)','Yu Zhong'],category:'flow',detail:['',''],focus:['',''],meter:'4/4',bars:94},
  {id:'fur-elise',title:['致爱丽丝','Für Elise'],composer:['路德维希·范·贝多芬','Ludwig van Beethoven'],category:'rhythm',detail:['熟悉的开篇，在细看中生出新的层次。留意旋律的回返，以及双手之间轻巧的应答。','A familiar opening reveals new layers on the page. Follow the returning melody and the quiet exchanges between the hands.'],focus:['旋律回返 · 双手应答','Returning themes · Hand coordination'],meter:'3/8',bars:106},
  {id:'bach-minuet-g',aliases:['巴赫','Bach','BWV Anh. 114'],title:['G 大调小步舞曲','Minuet in G Major'],composer:['克里斯蒂安·佩措尔德','Christian Petzold'],category:'short',detail:['三拍子的步伐轻盈而规整。适合从简洁的乐句开始，观察左右手如何彼此呼应。','A light, measured dance in triple time. Explore its clear phrases and the way the two hands answer each other.'],focus:['三拍律动 · 乐句呼吸','Triple meter · Phrasing'],meter:'3/4',bars:32},
  {id:'ode-to-joy',title:['欢乐颂','Ode to Joy'],composer:['贝多芬 · Torby Brand 编配','Beethoven · Arr. Torby Brand'],category:'short',detail:['将耳熟的主题重新放回谱面。循着清楚的旋律轮廓，认识音程、节拍与伴奏的位置。','Meet a familiar theme on the page. Follow its clear contour to connect intervals, pulse and accompaniment.'],focus:['主题旋律 · 稳定节拍','Melody · Steady pulse'],meter:'4/4',bars:17},

@@ -1,11 +1,13 @@
 async () => {
  const {demo,positionAtTime,parseXML,readScore}=await import('/src/music.js');
+ const originalXML=await (await fetch('/scores/fur-elise.musicxml')).text();
+ const originalFile=new DataTransfer();originalFile.items.add(new File([originalXML],'fur-elise.musicxml'));const originalInput=document.querySelector('#file');originalInput.files=originalFile.files;originalInput.dispatchEvent(new Event('change'));await new Promise(r=>setTimeout(r,100));
  const {sheetView:v}=await import([...document.scripts].find(s=>s.src.includes('/src/main.js')).src);
  const results=[];const check=(name,passed,detail)=>{results.push({name,passed:!!passed,detail});if(!passed)throw Error(`${name}: ${JSON.stringify(detail)}`);};
  const wait=()=>new Promise(r=>setTimeout(r,90));
- const select=async t=>{const seek=document.querySelector('#seek');seek.value=t/demo().duration*1000;seek.dispatchEvent(new Event('input'));await wait();};
+ const select=async t=>{const seek=document.querySelector('#seek');seek.value=t/v.score.duration*1000;seek.dispatchEvent(new Event('input'));await wait();};
  document.querySelector('[data-mode="sheet"]').click();await v.queue;await wait();
- check('Default score engraves all 106 source measures',v.renderedScore===v.score&&v.entries.size===106&&document.querySelectorAll('#notation svg').length>0,{indexed:v.entries?.size});
+ check('Reference score engraves all 106 source measures',v.renderedScore===v.score&&v.entries.size===106&&document.querySelectorAll('#notation svg').length>0,{indexed:v.entries?.size});
  check('Original MusicXML and repeat markings retained',v.score.notationXML.includes('<repeat')&&v.score.measures.length===127,v.score.measures.length);
  const cursor=v.osmd.cursor.cursorElement;check('Visible beat column spans both staves',cursor.getBoundingClientRect().height>100&&getComputedStyle(cursor).zIndex==='3');
  const repeatIndex=v.score.measures.findIndex((m,i,a)=>i&&m.sourceIndex<a[i-1].sourceIndex);const occurrence=v.score.measures[repeatIndex];await select(occurrence.startTime+.1);check('Seek into repeat returns cursor to source measure',Number(v.root.dataset.cursorMeasure)===occurrence.sourceIndex&&Number(v.root.dataset.occurrence)===repeatIndex,{expected:occurrence.sourceIndex,actual:v.root.dataset.cursorMeasure,occurrence:v.root.dataset.occurrence});

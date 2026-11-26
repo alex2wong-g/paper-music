@@ -1,4 +1,4 @@
-import furEliseXML from './assets/fur-elise.musicxml?raw';
+import windyHillXML from './assets/windy-hill.musicxml?raw';
 import { Midi } from '@tonejs/midi';
 import { unzipSync, strFromU8 } from 'fflate';
 import { midiNotation } from './midi-notation.js';
@@ -39,7 +39,7 @@ export function parseXML(xml,name='Untitled'){
  tempos.sort((a,b)=>a.beat-b.beat);const unique=[];for(const t of tempos){if(unique.at(-1)?.beat===t.beat)unique[unique.length-1]=t;else unique.push(t);}const seconds=b=>{let t=0;for(let i=0;i<unique.length;i++){const p=unique[i],next=unique[i+1]?.beat??Infinity;if(b<=p.beat)break;t+=(Math.min(b,next)-p.beat)*60/p.bpm;if(b<=next)break;}return t;};
  return finish({kind:'musicxml',notationXML:xml,hasFingerings:!!doc.querySelector('fingering'),tempoMap:unique.map(t=>({...t,time:seconds(t.beat)})),measures:occurrences.map(m=>({...m,startTime:seconds(m.startBeat),endTime:seconds(m.endBeat)})),title:doc.querySelector('work-title, movement-title')?.textContent||name.replace(/\.[^.]+$/,''),composer:doc.querySelector('creator[type="composer"]')?.textContent||'已载入 MusicXML 乐谱',bpm:unique[0]?.bpm||120,notes:notes.map(n=>({...n,time:seconds(n.time),duration:seconds(n.time+n.duration)-seconds(n.time)}))});
 }
-export function demo(){return Object.assign(parseXML(furEliseXML,'fur-elise.musicxml'),{displayTitle:'致爱丽丝',displayComposer:'路德维希·范·贝多芬'});}
+export function demo(){return Object.assign(parseXML(windyHillXML,'windy-hill.musicxml'),{libraryId:'windy-hill',displayTitle:'风之谷',displayComposer:'羽肿 (Yu Zhong)'});}
 export class PianoAudio {
  async init(){if(!this.ctx){this.ctx=new AudioContext();this.master=this.ctx.createGain();this.master.gain.value=.65;this.master.connect(this.ctx.destination);this.voices=new Set();}await this.ctx.resume();}
  setVolume(v){if(this.master)this.master.gain.setTargetAtTime(v,this.ctx.currentTime,.02);}

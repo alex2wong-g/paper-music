@@ -20,7 +20,7 @@ In the paper-roll view, horizontal position represents pitch and perforation len
 
 Open **曲谱架 / Score shelf** beside the current piece to browse the built-in collection. Filter short melodies, flowing harmony, or rhythmic studies, and inspect opening notation, duration, starting BPM, and time signature. Browsing preserves the current performance; loading another score prepares it at the beginning without autoplay. Returning to the current piece keeps its position.
 
-The shelf includes 12 user-supplied MusicXML scores: Für Elise, Minuet in G Major, Ode to Joy, Happy Birthday to You, Swan Lake, Canon in D, Moonlight Sonata (first movement), Nocturne Op. 9 No. 2, Clair de lune, Turkish March, Hungarian Dance No. 5, and The Entertainer. Original files in `public/scores/` retain their credits, arrangement details, and rights metadata.
+The shelf includes 13 user-supplied MusicXML scores: Windy Hill, Für Elise, Minuet in G Major, Ode to Joy, Happy Birthday to You, Swan Lake, Canon in D, Moonlight Sonata (first movement), Nocturne Op. 9 No. 2, Clair de lune, Turkish March, Hungarian Dance No. 5, and The Entertainer. Original files in `public/scores/` retain their credits, arrangement details, and rights metadata.
 
 The shelf supports Chinese / EN, keyboard navigation, and Escape to close. On mobile, selecting a score reveals its details, with a link back to the collection. Previews and full sheet music share the same engraving library. Every selected score supports both the paper roll and sheet-music modes.
 
@@ -41,7 +41,7 @@ MIDI contains neither original notation spelling nor fingering. Its generated no
 
 - **Two cameras:** full piano and paper-roll close-up, with smooth transitions.
 - **Vintage visuals:** a 2.5D upright piano, textured and aged paper, brass spools, and a complete 88-key keyboard.
-- **Built-in score:** the full Für Elise MusicXML score, parsed by the same importer used for uploaded files.
+- **Built-in score:** the full Windy Hill MusicXML score, parsed by the same importer used for uploaded files.
 - **Score import:** MIDI (`.mid`, `.midi`), MusicXML (`.xml`, `.musicxml`), and compressed MusicXML (`.mxl`), through file selection or drag and drop.
 - **Synchronized performance:** paper movement, synthesized sound, and key highlights share one timeline.
 - **Sheet-music display:** an on-demand engraving engine, synchronized columns, automatic following, original fingerings, and an interactive learning keyboard.
@@ -101,4 +101,4 @@ Current limitations:
 
 `qa/sheet-check.js` verifies score engraving, source repeats, tempo changes, grand-staff cursor positions, paused key highlights, original fingerings, MIDI transcription, and mode switching.
 
-`qa/shelf-check.js` verifies all 12 scores and opening previews, compact layout and filters, rapid selection, uninterrupted browsing, loading at the beginning, language switching, and sheet-music compatibility.
+`qa/shelf-check.js` verifies all 13 scores and opening previews, compact layout and filters, rapid selection, uninterrupted browsing, loading at the beginning, language switching, and sheet-music compatibility.
