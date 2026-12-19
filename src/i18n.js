@@ -1,4 +1,6 @@
 const copy={
+ timbre:['音色','Tone'],synth:['合成钢琴','Synth piano'],grand:['采样大钢琴','Sampled grand'],
+ loadingGrand:['加载中…','Loading…'],grandError:['采样加载失败，继续使用合成钢琴。请重试。','Could not load samples. Synth piano is still active. Try again.'],
  siteTitle:['纸上音符','Paper Notes · 纸上音符'],brand:['纸上音符','Paper Notes'],brandFirst:['纸上','Paper '],brandLast:['音符','Notes'],eyebrow:['一卷纸，一段旋律','A melody, held on paper'],about:['关于','About'],load:['载入乐谱','Load a score'],
  pianoAria:['复古象牙色立式自动钢琴','Vintage ivory upright player piano'],instrument:['自动演奏钢琴','Interactive player piano'],modeLabel:['乐谱显示模式','Score display mode'],cameraLabel:['镜头视角','Camera view'],rollMode:['打孔卷轴','Paper roll'],sheetMode:['五线谱','Sheet music'],fullPiano:['钢琴全景','Full piano'],closeUp:['卷轴特写','Roll close-up'],mechanism:['自动演奏钢琴 · 纸卷机芯','Player piano · Paper mechanism'],focus:['切换镜头','Switch camera'],
  ready:['静候一曲','Ready when you are'],following:['循谱而行','Following the score'],rolling:['纸卷流转','The paper is playing'],still:['余音暂歇','A moment of stillness'],

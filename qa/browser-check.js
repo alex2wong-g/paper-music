@@ -2,6 +2,11 @@ async () => {
 const {parseXML,readScore,demo}=await import('/src/music.js');const midiModule=await import('/node_modules/.vite/deps/@tonejs_midi.js');const Midi=midiModule.Midi||midiModule.default.Midi;const {zipSync,strToU8}=await import('/node_modules/.vite/deps/fflate.js');
 const results=[];const check=(name,ok,detail)=>{results.push({name,passed:!!ok,detail});if(!ok)throw Error(name+': '+JSON.stringify(detail));};
 const builtIn=demo();check('Supplied full MusicXML is the default demo',builtIn.libraryId==='windy-hill'&&builtIn.title==='风之谷 · Windy Hill'&&builtIn.notes.length===1379&&Math.abs(builtIn.bpm-74)<.001&&builtIn.measures.length===94&&Math.abs(builtIn.duration-306.47537)<.001,{title:builtIn.title,notes:builtIn.notes.length,duration:builtIn.duration});
+check('Windy Hill in C major keeps the two B flats in measure 53',
+  builtIn.notationXML.includes('<fifths>0</fifths>') && builtIn.notationXML.includes('<mode>major</mode>') &&
+  builtIn.notes[0].midi === 79 && builtIn.notes.filter(n => [1,3,6,8,10].includes(n.midi % 12)).map(n => n.midi).sort().join(',') === '46,58');
+const velocities = new Set(builtIn.notes.map(n => Math.round(n.velocity * 127)));
+check('Windy Hill preserves score dynamics', velocities.size === 6 && velocities.has(68) && velocities.has(114), [...velocities]);
 const keys=document.querySelector('#piano-keys');check('88-key layout has fully layered black keys',keys.querySelectorAll('.white-key').length===52&&keys.querySelectorAll('.black-key').length===36&&keys.lastElementChild.classList.contains('black-keys')&&[...keys.querySelectorAll('.black-key [data-key]')].every(k=>k.getBBox().width>6));
 const n=(step,oct,duration,extra='')=>`<note>${extra}<pitch><step>${step}</step><octave>${oct}</octave></pitch><duration>${duration}</duration></note>`;
 const wrap=body=>`<?xml version="1.0"?><score-partwise version="4.0"><work><work-title>Timing study</work-title></work><part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list><part id="P1">${body}</part></score-partwise>`;

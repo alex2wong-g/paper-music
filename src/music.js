@@ -1,3 +1,4 @@
+import { DEFAULT_SCORE_ID } from './score-catalog.js';
 import windyHillXML from './assets/windy-hill.musicxml?raw';
 import { Midi } from '@tonejs/midi';
 import { unzipSync, strFromU8 } from 'fflate';
@@ -21,6 +22,12 @@ function expandRepeats(part){
  while(i<measures.length&&steps++<10000){const m=measures[i];if(m.querySelector('repeat[direction="forward"]')){if(repeatStart!==i)pass=1;repeatStart=i;}if(!endingAt[i].length||endingAt[i].includes(pass))expanded.push(prepared[i].cloneNode(true));const backward=m.querySelector('repeat[direction="backward"]');if(backward){const count=passes.get(i)||1,total=Math.min(8,Math.max(2,Number(backward.getAttribute('times'))||2));if(count<total){passes.set(i,count+1);pass=count+1;i=repeatStart;continue;}passes.delete(i);pass=count;repeatStart=i+1;}i++;}
  if(steps>=10000)throw Error('乐谱中的反复记号暂时无法解析，请检查后重新导出。');part.replaceChildren(...expanded);
 }
+// MusicXML dynamics are percentages of MIDI forte (90).
+function noteVelocity(note) {
+ const dynamics = Number(note.getAttribute('dynamics') ?? NaN);
+ return Number.isFinite(dynamics) ? Math.max(0, Math.min(1, dynamics * .9 / 127)) : .7;
+}
+
 export function parseXML(xml,name='Untitled'){
  const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw Error('这份 MusicXML 文件格式不完整，请检查后重新导出。');if(doc.documentElement.localName!=='score-partwise')throw Error('请将乐谱导出为声部式 MusicXML（score-partwise）后再载入。');
  for(const part of doc.querySelectorAll('score-partwise > part'))expandRepeats(part);
@@ -33,20 +40,14 @@ export function parseXML(xml,name='Untitled'){
  if(el.tagName==='backup')cursor-=val(el,'duration')/div;
  if(el.tagName==='forward'){cursor+=val(el,'duration')/div;end=Math.max(end,cursor);}
  if(el.tagName==='note'){const duration=val(el,'duration')/div,chord=!!el.querySelector('chord'),onset=chord?lastStart:cursor;if(!chord)lastStart=cursor;
- const pitch=el.querySelector('pitch');if(pitch&&duration>0){const midi=(val(pitch,'octave',4)+1)*12+steps[pitch.querySelector('step')?.textContent]+val(pitch,'alter')+transpose;const key=`${val(el,'voice',1)}:${midi}`;const ts=[...el.querySelectorAll('tie')].map(t=>t.getAttribute('type'));if(ts.includes('stop')&&ties.has(key)){const n=ties.get(key);n.duration=Math.max(n.duration,onset+duration-n.time);if(!ts.includes('start'))ties.delete(key);}else{const n={midi,time:onset,duration,velocity:.7,hand:val(el,'staff',1)>1||clefs.get(val(el,'staff',1))==='F'?'left':'right',fingering:[...el.querySelectorAll('notations > technical > fingering')].map(f=>f.textContent.trim()).join('–')};notes.push(n);if(ts.includes('start'))ties.set(key,n);}}
+ const pitch=el.querySelector('pitch');if(pitch&&duration>0){const midi=(val(pitch,'octave',4)+1)*12+steps[pitch.querySelector('step')?.textContent]+val(pitch,'alter')+transpose;const key=`${val(el,'voice',1)}:${midi}`;const ts=[...el.querySelectorAll('tie')].map(t=>t.getAttribute('type'));if(ts.includes('stop')&&ties.has(key)){const n=ties.get(key);n.duration=Math.max(n.duration,onset+duration-n.time);if(!ts.includes('start'))ties.delete(key);}else{const n={midi,time:onset,duration,velocity:noteVelocity(el),hand:val(el,'staff',1)>1||clefs.get(val(el,'staff',1))==='F'?'left':'right',fingering:[...el.querySelectorAll('notations > technical > fingering')].map(f=>f.textContent.trim()).join('–')};notes.push(n);if(ts.includes('start'))ties.set(key,n);}}
  if(!chord)cursor+=duration;end=Math.max(end,cursor);}}
  cursor=end>start?end:start+(measure.getAttribute('implicit')==='yes'?0:beats*4/beatType);if(partIndex===0)occurrences.push({sourceIndex:Number(measure.getAttribute('data-source-index')),number:measure.getAttribute('number')||String(occurrences.length+1),startBeat:start,endBeat:cursor,beatType});}}
  tempos.sort((a,b)=>a.beat-b.beat);const unique=[];for(const t of tempos){if(unique.at(-1)?.beat===t.beat)unique[unique.length-1]=t;else unique.push(t);}const seconds=b=>{let t=0;for(let i=0;i<unique.length;i++){const p=unique[i],next=unique[i+1]?.beat??Infinity;if(b<=p.beat)break;t+=(Math.min(b,next)-p.beat)*60/p.bpm;if(b<=next)break;}return t;};
  return finish({kind:'musicxml',notationXML:xml,hasFingerings:!!doc.querySelector('fingering'),tempoMap:unique.map(t=>({...t,time:seconds(t.beat)})),measures:occurrences.map(m=>({...m,startTime:seconds(m.startBeat),endTime:seconds(m.endBeat)})),title:doc.querySelector('work-title, movement-title')?.textContent||name.replace(/\.[^.]+$/,''),composer:doc.querySelector('creator[type="composer"]')?.textContent||'已载入 MusicXML 乐谱',bpm:unique[0]?.bpm||120,notes:notes.map(n=>({...n,time:seconds(n.time),duration:seconds(n.time+n.duration)-seconds(n.time)}))});
 }
-export function demo(){return Object.assign(parseXML(windyHillXML,'windy-hill.musicxml'),{libraryId:'windy-hill',displayTitle:'风之谷',displayComposer:'羽肿 (Yu Zhong)'});}
-export class PianoAudio {
- async init(){if(!this.ctx){this.ctx=new AudioContext();this.master=this.ctx.createGain();this.master.gain.value=.65;this.master.connect(this.ctx.destination);this.voices=new Set();}await this.ctx.resume();}
- setVolume(v){if(this.master)this.master.gain.setTargetAtTime(v,this.ctx.currentTime,.02);}
- note(midi,duration,velocity=.65,delay=0){if(!this.ctx)return;const at=this.ctx.currentTime+delay;const g=this.ctx.createGain();const freq=440*2**((midi-69)/12);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(velocity*.19,at+.006);g.gain.exponentialRampToValueAtTime(.035*velocity,at+.18);g.gain.exponentialRampToValueAtTime(.0001,at+Math.max(.22,duration+.15));g.connect(this.master);const waves=[[1,1],[2,.23],[3,.10],[4.01,.035]];for(const [ratio,vol] of waves){const o=this.ctx.createOscillator(),a=this.ctx.createGain();o.type='sine';o.frequency.value=freq*ratio;a.gain.value=vol;o.connect(a);a.connect(g);o.start(at);o.stop(at+Math.max(.24,duration+.2));}this.voices.add(g);setTimeout(()=>{g.disconnect();this.voices.delete(g)},(delay+duration+.5)*1000);}
- stop(){for(const g of this.voices||[]){g.gain.cancelScheduledValues(this.ctx.currentTime);g.gain.setTargetAtTime(0,this.ctx.currentTime,.008);}}
-}
-
+export function demo(){return Object.assign(parseXML(windyHillXML,'windy-hill.musicxml'),{libraryId:DEFAULT_SCORE_ID,displayTitle:'风之谷',displayComposer:'羽肿 (Yu Zhong)'});}
+export { PianoAudio } from './piano-audio.js';
 export function positionAtTime(score,time){
  const measures=score.measures||[];let lo=0,hi=measures.length-1;
  while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(measures[mid].startTime<=time+1e-7)lo=mid;else hi=mid-1;}

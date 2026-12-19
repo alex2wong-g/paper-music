@@ -23,3 +23,11 @@ main{position:relative;padding-top:28px}.intro-tools{display:flex;align-items:ce
 .shelf-notation{height:100%;box-sizing:border-box;padding:8px 7px}
 
 @media(max-width:520px){.intro-tools{width:100%;align-items:center;justify-content:space-between;gap:12px}.intro-actions{gap:14px}.intro-actions .import-button{padding:11px 12px;gap:8px}.language-switch{gap:6px;flex-shrink:0}}
+
+.underbar{flex-wrap:wrap;gap:14px}
+.timbre{display:flex;align-items:center;gap:3px;flex-shrink:0}
+.timbre span{margin-right:7px}
+.timbre button{font:inherit;color:#656c59;padding:7px 10px;border-radius:5px;border:1px solid transparent;cursor:pointer}
+.timbre button[aria-pressed=true]{background:#eeefe6;border-color:#d9dccc;color:#465138}
+.timbre button:hover{background:#e8eadf}
+.timbre button:disabled{cursor:progress}

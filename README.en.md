@@ -41,7 +41,7 @@ MIDI contains neither original notation spelling nor fingering. Its generated no
 
 - **Two cameras:** full piano and paper-roll close-up, with smooth transitions.
 - **Vintage visuals:** a 2.5D upright piano, textured and aged paper, brass spools, and a complete 88-key keyboard.
-- **Built-in score:** the full Windy Hill MusicXML score, parsed by the same importer used for uploaded files.
+- **Built-in score:** Windy Hill in C major with beat-based beaming, parsed by the same importer used for uploaded files.
 - **Score import:** MIDI (`.mid`, `.midi`), MusicXML (`.xml`, `.musicxml`), and compressed MusicXML (`.mxl`), through file selection or drag and drop.
 - **Synchronized performance:** paper movement, synthesized sound, and key highlights share one timeline.
 - **Sheet-music display:** an on-demand engraving engine, synchronized columns, automatic following, original fingerings, and an interactive learning keyboard.
@@ -89,7 +89,7 @@ MIDI preserves note timing, velocity, and tempo changes, excluding percussion tr
 
 Current limitations:
 
-- Audio uses a local piano-like synthesizer rather than acoustic piano samples or a physical pneumatic model.
+- Windy Hill retains six velocity levels. Local synthesis models detuned strings, hammer attack and partial decay with stereo convolution reverb (about 2.65 seconds). Selecting Sampled grand loads about 20 MB of [recordings and tuning data for all 88 keys](https://paper-music.netlify.app/piano/manifest.json) from this site.
 - MusicXML must use the `score-partwise` format.
 - Grace notes, expressive ornaments, D.C./D.S./coda navigation, and pedal markings are not interpreted.
 - Only notes within the 88-key range A0–C8 are played.
