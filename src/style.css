@@ -31,3 +31,79 @@ main{position:relative;padding-top:28px}.intro-tools{display:flex;align-items:ce
 .timbre button[aria-pressed=true]{background:#eeefe6;border-color:#d9dccc;color:#465138}
 .timbre button:hover{background:#e8eadf}
 .timbre button:disabled{cursor:progress}
+
+/* Real-time live score follower UI & measure highlight overlay */
+.live-follow-button{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:5px;border:1px solid #d2b68a;background:#fbf5e9;color:#7a5320;font-size:13px;font-weight:550;letter-spacing:.03em;white-space:nowrap;box-shadow:0 1px 3px rgba(122,83,32,.07);transition:background .18s,border-color .18s,color .18s,box-shadow .18s}
+.live-follow-button svg{width:15px;height:15px;flex-shrink:0}
+.live-follow-button:hover{background:#f5e9d3;border-color:#c2995d;color:#623e12}
+.live-follow-button .live-btn-dot{width:7px;height:7px;border-radius:50%;background:#c97828;display:none;flex-shrink:0}
+.live-follow-button.active{background:#b8621b;border-color:#9e5012;color:#fffbf2;box-shadow:0 2px 10px rgba(184,98,27,.26)}
+.live-follow-button.active:hover{background:#a15314;border-color:#8a450e;color:#fffbf2}
+.live-follow-button.active .live-btn-dot{display:inline-block;background:#ffe0a8;box-shadow:0 0 0 3px rgba(255,224,168,.28);animation:livePulse 1.6s infinite}
+.live-label>span.live-mic:first-child{background:#c96d20;box-shadow:0 0 0 4px rgba(201,109,32,.2);animation:livePulse 1.6s infinite}
+
+.live-hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:9px 14px;margin:0 0 10px;border:1px solid #dfc8a0;border-radius:6px;background:linear-gradient(180deg,#fdf9ef,#f6eedc);box-shadow:0 2px 8px rgba(140,98,38,.08);color:#5c4b30;font-size:13px}
+.live-hud-main{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;min-width:0}
+.live-hud-status{display:inline-flex;align-items:center;gap:7px;padding:3px 9px;border-radius:999px;font-weight:550;font-size:12px;background:#efe2c8;color:#7a4e1a;border:1px solid #dec394}
+.live-hud-dot{width:7px;height:7px;border-radius:50%;background:#c97a28;flex-shrink:0}
+.live-hud-status[data-state="following"]{background:#e4eedb;color:#3d5c2b;border-color:#bcd1aa}
+.live-hud-status[data-state="following"] .live-hud-dot{background:#5c8e3c;box-shadow:0 0 0 3px rgba(92,142,60,.22);animation:livePulse 1.5s infinite}
+.live-hud-status[data-state="listening"] .live-hud-dot,.live-hud-status[data-state="waiting"] .live-hud-dot{animation:livePulse 1.8s infinite}
+.live-hud-status[data-state="paused"]{background:#ecebe2;color:#686c5c;border-color:#d4d6c8}
+.live-hud-status[data-state="paused"] .live-hud-dot{background:#949986}
+.live-hud-status[data-state="error"]{background:#f8e4df;color:#993624;border-color:#e4b5aa}
+.live-hud-status[data-state="error"] .live-hud-dot{background:#c54630}
+
+.live-hud-measure{display:inline-flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums;color:#4a3c24}
+.live-hud-measure strong{font-weight:650;font-size:14px;color:#3f2e15}
+.live-hud-sep{color:#b6a27e}
+
+.live-hud-meter{display:inline-flex;align-items:center;gap:7px}
+.live-hud-label{font-size:12px;color:#8c7b5c;white-space:nowrap}
+.live-level-track{width:68px;height:7px;border-radius:999px;background:#e5dac2;overflow:hidden;border:1px solid #d5c5a4;display:inline-block}
+.live-level-fill{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#7a9b57,#d48a2c);transition:width 75ms linear}
+.live-level-fill.hot{background:linear-gradient(90deg,#d48a2c,#c94c2c)}
+
+.live-hud-confidence{display:inline-flex;align-items:center;gap:6px}
+.live-conf-bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.live-conf-bars i{display:block;width:3px;border-radius:1px;background:#d6c8ad}
+.live-conf-bars i:nth-child(1){height:5px}
+.live-conf-bars i:nth-child(2){height:8px}
+.live-conf-bars i:nth-child(3){height:12px}
+.live-conf-bars[data-level="low"] i:nth-child(1){background:#c78a3a}
+.live-conf-bars[data-level="mid"] i:nth-child(1),.live-conf-bars[data-level="mid"] i:nth-child(2){background:#c78a3a}
+.live-conf-bars[data-level="high"] i{background:#5d8b3e}
+.live-conf-text{font-size:12px;color:#6e5e41;min-width:42px}
+
+.live-hud-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}
+.live-hud-btn{padding:4px 10px;border-radius:4px;border:1px solid #d5c29d;background:#fdfbf4;color:#654a24;font-size:12px;white-space:nowrap}
+.live-hud-btn:hover{background:#f1e4c9;border-color:#bea272;color:#4a3313}
+.live-jump-form{display:inline-flex;align-items:center;gap:4px}
+.live-jump-form input{width:54px;padding:3px 6px;border-radius:4px;border:1px solid #d5c29d;background:#fffdf8;color:#47371d;font:inherit;font-size:12px;font-variant-numeric:tabular-nums;text-align:center}
+.live-jump-form input:focus{outline:2px solid #c68634;outline-offset:1px}
+.live-click-hint{font-size:12px;color:#938162;padding-left:4px}
+.live-hud-error{flex-basis:100%;padding:7px 10px;border-radius:4px;background:#fae9e4;border:1px solid #e5bcb2;color:#933322;font-size:12px;line-height:1.5}
+
+/* Measure context frame + crisp 1–2 beat focus band directly aligned to OSMD bounding boxes */
+.sheet-view.live-active .sheet-heading{padding-bottom:8px}
+.sheet-view.live-active #notation{cursor:pointer}
+.sheet-view.live-active #notation .sheet-cursor{opacity:.08!important}
+#notation .live-measure-highlight{position:absolute;pointer-events:none;z-index:4;border-radius:5px;background:rgba(218,154,64,.08);border:1.5px solid rgba(192,126,42,.38);transition:left 140ms cubic-bezier(.22,1,.36,1),top 160ms cubic-bezier(.22,1,.36,1),width 140ms ease,height 160ms ease,background .2s,border-color .2s}
+#notation .live-measure-highlight.no-motion,#notation .live-beat-highlight.no-motion{transition:none!important}
+#notation .live-measure-highlight.is-waiting{background:rgba(214,158,72,.07);border-color:rgba(182,124,48,.36);border-style:dashed}
+#notation .live-measure-highlight.is-paused{background:rgba(154,160,132,.09);border-color:rgba(122,130,100,.40)}
+#notation .live-measure-badge{position:absolute;top:-11px;left:5px;padding:1px 6px;border-radius:3px;background:rgba(168,94,24,.88);color:#fffcf4;font-size:11px;font-weight:600;line-height:15px;letter-spacing:.02em;font-variant-numeric:tabular-nums;box-shadow:0 1px 4px rgba(84,42,8,.22)}
+#notation .live-measure-highlight.is-paused .live-measure-badge{background:#737b63}
+#notation .live-beat-highlight{position:absolute;pointer-events:none;z-index:5;border-radius:5px;background:rgba(226,134,34,.25);border:2px solid rgba(194,96,16,.92);box-shadow:0 2px 12px rgba(194,96,16,.22),0 0 0 3px rgba(226,134,34,.14);transition:left 120ms cubic-bezier(.22,1,.36,1),top 160ms cubic-bezier(.22,1,.36,1),width 120ms ease,height 160ms ease,background .2s,border-color .2s}
+#notation .live-beat-highlight.is-waiting{background:rgba(220,152,58,.17);border-color:rgba(186,118,34,.78);border-style:dashed;box-shadow:0 0 0 2px rgba(220,152,58,.12)}
+#notation .live-beat-highlight.is-paused{background:rgba(140,152,118,.20);border-color:rgba(104,118,84,.80);box-shadow:0 0 0 2px rgba(104,118,84,.12)}
+#notation .live-measure-hover{position:absolute;pointer-events:none;z-index:3;border-radius:4px;background:rgba(130,148,100,.10);border:1.5px dashed rgba(114,132,84,.65)}
+
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.18)}}
+
+@media(max-width:760px){
+ .live-follow-button{padding:6px 10px;font-size:13px}
+ .live-hud{padding:8px 10px;gap:8px 10px}
+ .live-hud-controls{margin-left:0;width:100%}
+ .live-click-hint{display:none}
+}
